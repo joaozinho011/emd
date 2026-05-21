@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduação em Direito EMD | Varginha-MG | Vestibular Aberto</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Configuração do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        emd: {
+                            red: '#9b2226',
+                            darkred: '#5c1015',
+                            black: '#080808',
+                            darkgray: '#121212',
+                            gray: '#f4f4f4',
+                            gold: '#cba153'
+                        },
+                        whatsapp: '#1EBE5D',
+                        whatsappDark: '#158e45'
+                    },
+                    animation: {
+                        'float': 'floating 6s ease-in-out infinite',
+                        'float-delayed': 'floating 6s ease-in-out 3s infinite',
+                    },
+                    keyframes: {
+                        floating: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Efeitos visuais extras */
+        .pulse-whatsapp {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(30, 190, 93, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(30, 190, 93, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(30, 190, 93, 0); }
+        }
+        .accordion-content {
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 800px;
+        }
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+        }
+        @media (max-width: 768px) {
+            .clip-diagonal {
+                clip-path: polygon(0 0, 100% 0, 100% 98%, 0 100%);
+            }
+        }
+        /* Ajuste para evitar barra de rolagem horizontal nas animações */
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans bg-emd-black text-gray-200 antialiased selection:bg-emd-red/50 selection:text-white">
+
+    <!-- NÚMERO DO WHATSAPP -->
+    <script>
+        const whatsappNumber = "5535991460194"; // Fernando Mello
+        const defaultMessage = "Olá! Gostaria de saber mais sobre a Graduação em Direito da EMD em Varginha... Encontrei vocês no Google";
+        const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(defaultMessage)}`;
+
+        window.onload = () => {
+            document.querySelectorAll('.btn-whatsapp').forEach(btn => {
+                btn.href = whatsappLink;
+            });
+        };
+    </script>
+
+    <!-- TOP BAR - DESTAQUE VARGINHA -->
+    <div class="bg-emd-red/90 backdrop-blur-sm text-white py-2 text-xs md:text-sm font-semibold tracking-wide border-b border-emd-red">
+        <div class="container mx-auto px-4 flex justify-center md:justify-between items-center" data-aos="fade-down" data-aos-duration="500">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-map-marker-alt animate-bounce"></i>
+                <span>Presencial: <strong>Varginha - MG</strong></span>
+            </div>
+            <div class="hidden md:block">
+                <span>Vestibular 2026 - Inscrições Abertas</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER PREMIUM -->
+    <header class="bg-emd-black/80 backdrop-blur-lg text-white sticky top-0 z-50 border-b border-white/5 shadow-lg">
+        <div class="container mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center" data-aos="fade-right" data-aos-duration="800">
+                <img src="imagens/logoemd.png" alt="Escola Mineira de Direito" class="h-8 md:h-10 object-contain" onerror="this.src='https://placehold.co/150x50/0a0a0a/fff?text=LOGO+EMD'">
+            </a>
+            <div class="hidden lg:flex space-x-8 items-center text-sm font-bold uppercase tracking-wider text-gray-300" data-aos="fade-down" data-aos-duration="800" data-aos-delay="200">
+                <a href="#sobre" class="hover:text-emd-gold transition">EMD</a>
+                <a href="#diferenciais" class="hover:text-emd-gold transition">Diferenciais</a>
+                <a href="#grade" class="hover:text-emd-gold transition">Conteúdo</a>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="800">
+                <a href="#" target="_blank" class="btn-whatsapp bg-emd-red/80 hover:bg-emd-red text-white font-semibold text-xs md:text-sm py-2 px-4 md:py-2.5 md:px-6 rounded-lg flex items-center transition-all transform hover:scale-105 border border-white/10 shadow-[0_0_15px_rgba(155,34,38,0.3)]">
+                    <i class="fab fa-whatsapp text-lg md:text-xl mr-2"></i> <span>Falar com Consultor</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-emd-black text-white pt-16 pb-28 md:pt-24 md:pb-40 lg:pt-32 lg:pb-48 overflow-hidden clip-diagonal">
+        <!-- Background Imagem -->
+        <div class="absolute inset-0 z-0 opacity-20 mix-blend-overlay">
+            <img src="imagens/emd.png" alt="Estrutura EMD Varginha" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1920x1080/111/333?text=FOTO+PREDIO+VARGINHA'">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-emd-black via-emd-black/60 to-transparent z-10"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-emd-black via-emd-black/90 to-transparent z-10"></div>
+        
+        <!-- TEXTO GIGANTE DE FUNDO COM ANIMAÇÃO FLUTUANTE -->
+        <div class="absolute inset-0 z-10 flex items-center justify-end overflow-hidden pointer-events-none opacity-20 select-none">
+            <span class="text-[12rem] md:text-[20rem] lg:text-[28rem] font-black text-emd-red/30 tracking-tighter leading-none animate-float whitespace-nowrap translate-x-1/4 md:-translate-x-10">
+                EMD
+            </span>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="max-w-3xl text-center md:text-left">
+                <!-- BADGE VARGINHA -->
+                <div data-aos="fade-up" data-aos-duration="800" class="inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-md text-gray-300 px-4 md:px-5 py-1.5 md:py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-6 shadow-sm">
+                    <i class="fas fa-location-dot text-emd-red"></i>Varginha - MG
+                </div>
+                
+                <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" class="text-4xl md:text-5xl lg:text-7xl font-black mb-4 md:mb-6 leading-tight tracking-tighter">
+                    SEU FUTURO NO DIREITO COMEÇA AGORA <span class="text-emd-red/90">ESCOLA MINEIRA DE DIREITO</span>
+                </h1>
+                
+                <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" class="text-lg md:text-xl lg:text-2xl text-gray-400 mb-8 md:mb-10 font-light md:border-l-4 md:border-emd-red/60 md:pl-4 mx-auto md:mx-0 max-w-2xl md:max-w-none">
+                    Inovação, prática e excelência acadêmica. Prepare-se para a nova era do Direito com foco no mercado de trabalho.
+                </p>
+                
+                <div data-aos="zoom-in" data-aos-duration="800" data-aos-delay="600" class="flex flex-col sm:flex-row justify-center md:justify-start space-y-4 sm:space-y-0 sm:space-x-4 relative z-30">
+                    <a href="#" target="_blank" class="btn-whatsapp bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-base md:text-lg py-3 px-6 md:py-4 md:px-8 rounded-xl flex justify-center items-center transition-all transform hover:-translate-y-1 shadow-[0_8px_20px_rgba(30,190,93,0.25)] w-full md:w-auto">
+                        <i class="fab fa-whatsapp text-2xl mr-2"></i> Garanta sua Vaga em Varginha
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NÚMEROS DE AUTORIDADE -->
+    <section class="relative z-30 -mt-16 md:-mt-24 mb-12 md:mb-16">
+        <div class="container mx-auto px-4">
+            <div class="bg-emd-red/20 backdrop-blur-xl border border-emd-red/30 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+                <div class="py-2 md:p-4" data-aos="fade-up" data-aos-delay="0">
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-1 md:mb-2">+ 800 mil</h3>
+                    <p class="text-emd-gold/90 font-semibold uppercase tracking-wider text-xs md:text-sm">Impactados em Eventos</p>
+                </div>
+                <div class="py-4 md:p-4" data-aos="fade-up" data-aos-delay="150">
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-1 md:mb-2">+ 250 mil</h3>
+                    <p class="text-emd-gold/90 font-semibold uppercase tracking-wider text-xs md:text-sm">Seguidores nas Redes</p>
+                </div>
+                <div class="py-4 md:p-4" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-1 md:mb-2">30</h3>
+                    <p class="text-emd-gold/90 font-semibold uppercase tracking-wider text-xs md:text-sm">Cursos de Especialização</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A EMD & VARGINHA -->
+    <section id="sobre" class="py-12 md:py-24 bg-emd-black relative overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-10 md:gap-16">
+            <div class="lg:w-1/2 relative w-full px-4 md:px-0" data-aos="fade-right" data-aos-duration="1000">
+                <div class="relative z-10 border-l-4 border-b-4 md:border-l-8 md:border-b-8 border-emd-red/60 rounded-tl-3xl">
+                    <img src="imagens/emd.png" alt="Estrutura Varginha EMD" class="w-full h-auto shadow-2xl brightness-90 contrast-125" onerror="this.src='https://placehold.co/800x600/1a1a1a/fff?text=FOTO+SALA+VARGINHA'">
+                </div>
+                <!-- Detalhe decorativo animado -->
+                <div class="absolute -top-6 -right-4 md:-top-10 md:-right-10 text-7xl md:text-9xl text-white/5 font-black z-0 pointer-events-none animate-float-delayed">EMD</div>
+            </div>
+            
+            <div class="lg:w-1/2 text-center md:text-left mt-6 md:mt-0" data-aos="fade-left" data-aos-duration="1000">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 md:mb-6 uppercase tracking-tight">Formando Juristas <span class="text-emd-red/90">do Futuro</span></h2>
+                <p class="text-gray-400 text-base md:text-lg mb-6 leading-relaxed">
+                    A Escola Mineira de Direito em <strong class="text-white">Varginha</strong> é referência em formação jurídica moderna. Unimos tradição acadêmica, inovação tecnológica e foco absoluto no mercado de trabalho.
+                </p>
+                <ul class="space-y-3 md:space-y-4 mb-8 text-gray-300 text-sm md:text-base text-left inline-block md:block">
+                    <li class="flex items-start" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-check text-emd-gold mt-1 mr-3"></i> <span>Ensino com metodologia prática e interdisciplinar.</span></li>
+                    <li class="flex items-start" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-check text-emd-gold mt-1 mr-3"></i> <span>Conexão direta com o mercado jurídico, estágios e eventos.</span></li>
+                    <li class="flex items-start" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-check text-emd-gold mt-1 mr-3"></i> <span>Estrutura moderna no coração de Varginha.</span></li>
+                </ul>
+                <div class="text-center md:text-left" data-aos="zoom-in" data-aos-delay="400">
+                    <a href="#" target="_blank" class="btn-whatsapp inline-flex items-center text-emd-red/80 font-bold uppercase tracking-wider hover:text-emd-red transition-all group text-sm md:text-base">
+                        Agende uma visita em Varginha <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-2 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="diferenciais" class="py-16 md:py-24 bg-emd-darkgray border-y border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10 md:mb-16" data-aos="fade-up">
+                <span class="text-emd-red/80 font-semibold tracking-widest uppercase text-xs md:text-sm mb-2 block">Trajetória Completa</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 uppercase tracking-tight">Do primeiro dia ao <span class="text-emd-gold/90">Sucesso</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Diferencial 1 -->
+                <div class="bg-emd-black p-6 md:p-8 rounded-xl border border-white/5 hover:border-emd-red/50 transition duration-300 group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="bg-emd-darkgray border border-white/5 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-5 md:mb-6 group-hover:bg-emd-red/20 transition">
+                        <i class="fas fa-balance-scale text-xl md:text-2xl text-emd-gold/80 group-hover:text-emd-gold"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-white">OAB Inclusa</h3>
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed">Preparatório completo para o Exame da Ordem já incluído na sua grade curricular.</p>
+                </div>
+                <!-- Diferencial 2 -->
+                <div class="bg-emd-black p-6 md:p-8 rounded-xl border border-white/5 hover:border-emd-red/50 transition duration-300 group" data-aos="fade-up" data-aos-delay="150">
+                    <div class="bg-emd-darkgray border border-white/5 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-5 md:mb-6 group-hover:bg-emd-red/20 transition">
+                        <i class="fas fa-graduation-cap text-xl md:text-2xl text-emd-gold/80 group-hover:text-emd-gold"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-white">Pós Gratuita</h3>
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed">Ao concluir os 5 anos, ganhe o direito de cursar uma Pós-Graduação gratuitamente na EMD.</p>
+                </div>
+                <!-- Diferencial 3 -->
+                <div class="bg-emd-black p-6 md:p-8 rounded-xl border border-white/5 hover:border-emd-red/50 transition duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-emd-darkgray border border-white/5 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-5 md:mb-6 group-hover:bg-emd-red/20 transition">
+                        <i class="fas fa-laptop-house text-xl md:text-2xl text-emd-gold/80 group-hover:text-emd-gold"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-white">Aulas Gravadas</h3>
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed">Todas as aulas presenciais são gravadas para você revisar os conteúdos quando quiser.</p>
+                </div>
+                <!-- Diferencial 4 -->
+                <div class="bg-emd-black p-6 md:p-8 rounded-xl border border-white/5 hover:border-emd-red/50 transition duration-300 group" data-aos="fade-up" data-aos-delay="450">
+                    <div class="bg-emd-darkgray border border-white/5 w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center mb-5 md:mb-6 group-hover:bg-emd-red/20 transition">
+                        <i class="fas fa-handshake text-xl md:text-2xl text-emd-gold/80 group-hover:text-emd-gold"></i>
+                    </div>
+                    <h3 class="text-lg md:text-xl font-bold mb-2 md:mb-3 text-white">Empregabilidade</h3>
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed">Parcerias exclusivas com escritórios em Varginha e região para estágios reais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGIA E ROTINA -->
+    <section id="rotina" class="py-16 md:py-24 bg-gradient-to-b from-emd-black to-[#140506] relative overflow-hidden border-b border-emd-red/10">
+        <div class="absolute top-0 right-0 w-72 h-72 md:w-96 md:h-96 bg-emd-red/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 md:gap-16">
+                <div class="lg:w-1/2 text-center md:text-left" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 md:mb-6 uppercase tracking-tight">O Direito aplicado à <span class="text-emd-red/80">Realidade</span></h2>
+                    <p class="text-gray-300 mb-6 md:mb-8 text-base md:text-lg font-light leading-relaxed">
+                        Com a metodologia <strong>Case-Based Learning</strong>, você aprende com casos concretos e desafios do dia a dia da advocacia. Combine a excelência do presencial em Varginha com a tecnologia do online.
+                    </p>
+                    
+                    <div class="bg-emd-darkgray/80 backdrop-blur-sm p-6 md:p-8 rounded-xl border border-white/5 border-l-4 border-l-emd-gold/80 shadow-xl text-left mx-auto md:mx-0 max-w-lg lg:max-w-none" data-aos="flip-up" data-aos-delay="200">
+                        <h4 class="font-bold text-lg md:text-xl mb-4 md:mb-6 text-white uppercase tracking-wide"><i class="far fa-calendar-check text-emd-gold/80 mr-2"></i> Rotina Híbrida 2026</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                            <div>
+                                <h5 class="text-emd-red/90 font-semibold mb-2 uppercase text-xs tracking-wider">Turnos</h5>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-sun text-emd-gold/60 mr-2 w-4"></i> Manhã: 08h às 11h40</li>
+                                    <li class="flex items-center"><i class="fas fa-moon text-emd-gold/60 mr-2 w-4"></i> Noite: 19h às 22h40</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-emd-red/90 font-semibold mb-2 uppercase text-xs tracking-wider">Formato</h5>
+                                <ul class="space-y-2 text-gray-400 text-sm">
+                                    <li class="flex items-center"><i class="fas fa-building text-emd-gold/60 mr-2 w-4"></i> Presencial: Ter, Qua, Qui</li>
+                                    <li class="flex items-center"><i class="fas fa-laptop text-emd-gold/60 mr-2 w-4"></i> Online: Seg e Sex</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center mt-8 md:mt-0" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="text-center w-full max-w-sm md:max-w-lg">
+                        
+                        <a href="#" target="_blank" class="btn-whatsapp bg-whatsapp hover:bg-whatsappDark text-white font-semibold py-3 px-6 md:py-4 md:px-8 rounded-xl flex justify-center items-center transition-all shadow-[0_4px_15px_rgba(30,190,93,0.2)] w-full text-sm md:text-base border border-white/5">
+                            <i class="fab fa-whatsapp text-xl mr-2"></i> Matricule-se Agora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRADE CURRICULAR -->
+    <section id="grade" class="py-16 md:py-24 bg-emd-black">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-10 md:mb-16" data-aos="fade-up">
+                <span class="text-emd-red/80 font-semibold tracking-widest uppercase text-xs md:text-sm mb-2 block">Estrutura do Curso</span>
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4 uppercase tracking-tight">Conteúdo que forma <span class="text-emd-gold/90">Especialistas</span></h2>
+            </div>
+
+            <div class="space-y-3 md:space-y-4" data-aos="fade-up" data-aos-delay="200">
+                <script>
+                    const grade = [
+                        { titulo: "1º Período", itens: ["Comunicação, Redação e Argumentação Jurídica", "Teoria Geral do Direito", "Ciências Criminológicas e Medicina Legal", "Direito, Tecnologia e Inovação", "Direitos Humanos, Meio Ambiente e Sustentabilidade", "Extensão I"] },
+                        { titulo: "2º Período", itens: ["Ciência Política e Teoria do Estado", "Direito Econômico e do Consumidor", "Direito Penal I - Parte Geral", "Direito Civil I - Parte Geral", "Filosofia Geral e Jurídica", "Extensão II"] },
+                        { titulo: "3º Período", itens: ["Sociologia Geral e Jurídica", "Direito Penal II - Das Penas e Ação Penal", "Direito Const. I - Princípios do Estado Demo.", "Direito Civil II - Obrigações", "Direito Admin. I - Administração Pública", "Extensão III"] },
+                        { titulo: "4º Período", itens: ["Teoria Geral do Processo", "Direito Civil III - Teoria Geral dos Contratos", "Direito Const. II - Estrutura e Organização", "Direito Penal III - Crimes contra Interesses Difusos", "Direito Admin. II - Relações Público-Privadas", "Extensão IV"] },
+                        { titulo: "5º Período", itens: ["Direito Financeiro e Intro. ao Direito Tributário", "Direito Civil IV - Contratos e Responsabilidade", "Direito Penal IV - Crimes contra Interesses Coletivos", "Direito Processual Civil - Parte Geral", "Direito Empresarial I", "Extensão V"] },
+                        { titulo: "6º Período", itens: ["Direito Empresarial II", "Direito Civil V - Direitos das Coisas", "Direito Processual Civil I - Proc. de Conhecimento", "Direito Processual Penal I - Persecução Penal", "Direito Tributário", "Extensão VI"] },
+                        { titulo: "7º Período", itens: ["Direito Civil VI - Família", "Direito Processual Civil III - Recursos", "Direito Processual Penal II - Proc. e Procedimentos", "Direito Internacional Público e Privado", "Ética e Cidadania", "Estágio Simulado I e Real I - Cível I"] },
+                        { titulo: "8º Período", itens: ["Metodologia do Trabalho Científico", "Direito Processual Civil IV - Proc. Especiais", "Direito Processual Penal III - Júri e Proc. Especiais", "Direito Civil VII - Sucessões", "Ética e Legislação Profissional", "Estágio Simulado II e Real II - Cível II"] },
+                        { titulo: "9º Período", itens: ["Tópicos Avançados em Direito I", "Direito e Processo do Trabalho I", "Direito Previdenciário", "Audiências Simuladas I", "Estágio Simulado III e Real III - Penal", "TCC I"] },
+                        { titulo: "10º Período", itens: ["Tópicos Avançados em Direito II", "Direito e Processo do Trabalho II", "Empreendedorismo Jurídico e Novas Áreas", "Audiências Simuladas II", "Estágio Simulado IV e Real IV - Trabalhista", "TCC II"] }
+                    ];
+
+                    document.write(grade.map((p, index) => `
+                        <div class="border border-white/5 bg-emd-darkgray rounded-lg transition hover:border-white/10">
+                            <button class="accordion-header w-full flex justify-between items-center p-4 md:p-6 hover:bg-white/5 font-semibold text-sm md:text-base transition uppercase tracking-wide" onclick="toggleAccordion(this)">
+                                <span class="text-emd-gold/90">${p.titulo}</span>
+                                <i class="fas fa-plus text-emd-red/80 transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content px-4 md:px-6 bg-black/30 border-t border-white/5">
+                                <ul class="list-none py-4 md:py-5 space-y-2 md:space-y-3 text-gray-400 text-xs md:text-sm">
+                                    ${p.itens.map(item => `<li class="flex items-start"><i class="fas fa-caret-right text-emd-red/70 mt-1 mr-2 md:mr-3"></i> <span>${item}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+            
+            <div class="text-center mt-8 md:mt-12" data-aos="zoom-in">
+                <a href="#" target="_blank" class="btn-whatsapp inline-flex items-center text-emd-red/80 font-semibold text-xs md:text-sm uppercase tracking-wider hover:text-white transition-all group border-b border-emd-red/50 hover:border-white pb-1">
+                    Baixar Grade Completa via WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO INGRESSAR (CTA FINAL) -->
+    <section class="py-20 md:py-24 bg-gradient-to-br from-emd-black to-emd-red/10 relative clip-diagonal border-t border-emd-red/20 overflow-hidden">
+        <div class="container mx-auto px-4 max-w-5xl text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-8 md:mb-10 uppercase tracking-tight" data-aos="fade-down">Seu Futuro Começa com a <br class="hidden md:block"><span class="text-emd-gold/90">EMD</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-10 md:mb-12 text-left">
+                <div class="bg-white/5 backdrop-blur-md p-6 md:p-8 rounded-xl border border-white/10 shadow-lg transition-transform hover:-translate-y-2" data-aos="fade-right" data-aos-delay="100">
+                    <div class="text-emd-gold/60 font-black text-3xl md:text-4xl mb-3 md:mb-4">01.</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-white uppercase">Avaliação</h3>
+                    <p class="text-gray-400 text-xs md:text-sm mb-4">Escolha a melhor forma para você ingressar na EMD Varginha:</p>
+                    <ul class="space-y-2 text-gray-300 text-xs md:text-sm font-medium">
+                        <li><i class="fas fa-check text-emd-red/80 mr-2"></i> Redação Online</li>
+                        <li><i class="fas fa-check text-emd-red/80 mr-2"></i> Nota do ENEM</li>
+                        <li><i class="fas fa-check text-emd-red/80 mr-2"></i> Portador de Diploma</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white/5 backdrop-blur-md p-6 md:p-8 rounded-xl border border-white/10 shadow-lg transition-transform hover:-translate-y-2" data-aos="fade-left" data-aos-delay="200">
+                    <div class="text-emd-gold/60 font-black text-3xl md:text-4xl mb-3 md:mb-4">02.</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-white uppercase">Entrevista</h3>
+                    <p class="text-gray-400 text-xs md:text-sm leading-relaxed">Etapa realizada logo após a aprovação da sua avaliação para alinhamento de perfil e apresentação do projeto pedagógico exclusivo da EMD.</p>
+                </div>
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-lg p-6 md:p-10 rounded-2xl shadow-2xl flex flex-col md:flex-row items-center justify-between border border-white/10 border-b-4 border-b-emd-red/50" data-aos="zoom-in-up" data-aos-delay="300">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <h3 class="text-2xl md:text-3xl font-black text-white mb-2 uppercase">Vagas Limitadas</h3>
+                    <p class="text-gray-400 font-medium text-sm md:text-base">Condições especiais para os primeiros matriculados no <strong class="text-emd-red/90">Varginha</strong>.</p>
+                </div>
+                <a href="#" target="_blank" class="btn-whatsapp bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm md:text-base py-3 px-6 md:py-4 md:px-8 rounded-xl flex items-center transition-all transform hover:-translate-y-1 shadow-[0_8px_20px_rgba(30,190,93,0.25)] whitespace-nowrap">
+                    <i class="fab fa-whatsapp text-2xl mr-2 md:mr-3"></i> Falar com Fernando
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] text-gray-500 py-12 md:py-16 border-t border-white/5">
+        <div class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 text-center md:text-left">
+            <div class="md:col-span-1" data-aos="fade-up" data-aos-delay="0">
+                <img src="imagens/logoemd.png" alt="Escola Mineira de Direito" class="h-10 md:h-12 object-contain mb-4 md:mb-6 mx-auto md:mx-0 filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition" onerror="this.src='https://placehold.co/150x50/000/fff?text=LOGO'">
+                <p class="text-[10px] md:text-xs uppercase tracking-widest text-emd-gold/70 mb-2 font-bold"><i class="fas fa-map-marker-alt mr-1"></i>Varginha - MG</p>
+                <p class="text-xs md:text-sm leading-relaxed">Inovação, prática e excelência acadêmica. O novo padrão de ensino jurídico.</p>
+            </div>
+            
+            <div data-aos="fade-up" data-aos-delay="100">
+                <h4 class="text-gray-300 font-bold mb-4 md:mb-6 uppercase tracking-wider text-xs md:text-sm">Institucional</h4>
+                <ul class="space-y-2 md:space-y-3 text-xs md:text-sm">
+                    <li><a href="#sobre" class="hover:text-emd-red/80 transition">A EMD Varginha</a></li>
+                    <li><a href="#diferenciais" class="hover:text-emd-red/80 transition">Nossos Diferenciais</a></li>
+                    <li><a href="#rotina" class="hover:text-emd-red/80 transition">Metodologia</a></li>
+                </ul>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h4 class="text-gray-300 font-bold mb-4 md:mb-6 uppercase tracking-wider text-xs md:text-sm">O Curso</h4>
+                <ul class="space-y-2 md:space-y-3 text-xs md:text-sm">
+                    <li><a href="#grade" class="hover:text-emd-red/80 transition">Grade Curricular</a></li>
+                    <li><a href="#" class="hover:text-emd-red/80 transition">Vestibular 2026</a></li>
+                </ul>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="300">
+                <h4 class="text-gray-300 font-bold mb-4 md:mb-6 uppercase tracking-wider text-xs md:text-sm">Atendimento</h4>
+                <p class="mb-3 text-xs md:text-sm"><i class="fas fa-phone text-emd-red/60 mr-2"></i> (35) 99146-0194 <br><span class="text-[10px] md:text-xs text-gray-600 md:ml-6 mt-1 block md:inline">Fernando Mello</span></p>
+                <a href="#" target="_blank" class="btn-whatsapp inline-flex items-center justify-center w-full bg-transparent border border-whatsapp/70 text-whatsapp hover:bg-whatsapp hover:text-white hover:border-whatsapp font-semibold py-2 px-4 rounded-lg transition text-xs md:text-sm">
+                    <i class="fab fa-whatsapp text-base mr-2"></i> Atendimento Rápido
+                </a>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 mt-10 md:mt-12 pt-6 md:pt-8 border-t border-white/5 text-[10px] md:text-xs text-center text-gray-700 uppercase tracking-widest">
+            <p>&copy; 2026 EMD Varginha - Faculdade Mineira Educacional. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÃO WHATSAPP FLUTUANTE -->
+    <a href="#" target="_blank" class="btn-whatsapp fixed bottom-4 right-4 md:bottom-6 md:right-6 bg-whatsapp text-white rounded-full w-14 h-14 md:w-16 md:h-16 flex items-center justify-center text-2xl md:text-3xl shadow-[0_0_20px_rgba(30,190,93,0.4)] z-50 hover:bg-whatsappDark transition-transform transform hover:-translate-y-1 pulse-whatsapp border-2 border-white/10">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicialização da biblioteca de animações de rolagem
+        AOS.init({
+            duration: 800,      // Duração da animação em ms
+            easing: 'ease-out', // Suavidade
+            once: true,         // Executa a animação apenas uma vez ao descer a tela
+            offset: 100,        // Dispara quando o elemento estiver a 100px da tela
+        });
+
+        // Controle do Acordeão da Grade Curricular
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            } else {
+                // Fechar outros opcionalmente
+                document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+                document.querySelectorAll('.accordion-header i').forEach(el => {
+                    el.classList.remove('fa-minus');
+                    el.classList.add('fa-plus');
+                });
+
+                content.classList.add('open');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            }
+        }
+    </script>
+</body>
+</html>
